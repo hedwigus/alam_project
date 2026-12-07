@@ -1,0 +1,12 @@
+{
+  "appId": "com.hedwigus.inspirasiquran",
+  "appName": "Quran Inspiration",
+  "webDir": "www",
+  "server": {
+    "url": "https://inspirasi-quran.vercel.app",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
