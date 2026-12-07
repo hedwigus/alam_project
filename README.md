@@ -13,13 +13,18 @@ The site ships a valid web manifest (`/manifest.webmanifest`, 192/512 icons, sta
 
 ## Build
 
+Requires Node.js, JDK 17 and the Android SDK.
+
 ```bash
 npm install
-export ANDROID_HOME=/opt/android-sdk
-export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
+npx cap sync android
+export ANDROID_HOME=/path/to/android-sdk   # e.g. $HOME/Android/Sdk
+export JAVA_HOME=/path/to/jdk-17
 cd android
-./gradlew assembleDebug
+./gradlew assembleDebug                    # Windows: gradlew.bat assembleDebug
 ```
+
+`npx cap sync android` is required before every build. `node_modules/` and the generated Capacitor files (`android/app/src/main/assets/capacitor.config.json`, `capacitor.plugins.json`) are not committed. Without them the app has no `server.url` and cannot load the site.
 
 APK: `android/app/build/outputs/apk/debug/app-debug.apk`
 
