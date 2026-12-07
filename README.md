@@ -4,8 +4,9 @@ A native Android shell for **https://inspirasi-quran.vercel.app/**, built with C
 
 - **App ID:** `com.hedwigus.inspirasiquran`
 - **App name:** Quran Inspiration
-- **Min Android:** 5.1 (API 22)
-- **Target/compile SDK:** 34
+- **Min Android:** 8.0 (API 26)
+- **Target SDK:** 36 (Google Play requirement); **compile SDK:** 37
+- **Capacitor:** 9
 
 ## Why this approach
 
@@ -13,13 +14,13 @@ The site ships a valid web manifest (`/manifest.webmanifest`, 192/512 icons, sta
 
 ## Build
 
-Requires Node.js, JDK 17 and the Android SDK.
+Requires Node.js, JDK 21 and the Android SDK (platform 37 installed).
 
 ```bash
 npm install
 npx cap sync android
 export ANDROID_HOME=/path/to/android-sdk   # e.g. $HOME/Android/Sdk
-export JAVA_HOME=/path/to/jdk-17
+export JAVA_HOME=/path/to/jdk-21
 cd android
 ./gradlew assembleDebug                    # Windows: gradlew.bat assembleDebug
 ```
